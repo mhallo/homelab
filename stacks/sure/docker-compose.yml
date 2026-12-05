@@ -36,7 +36,7 @@ x-rails-env: &rails_env
 
 services:
   web:
-    image: ghcr.io/we-promise/sure:0.7.6@sha256:61cd4c1fa9917200f8db4434b45d968235f375c52cdbdc81bf4a4df555a2f090
+    image: ghcr.io/we-promise/sure:0.7.7@sha256:028986bfc868cd3d3ba58a82b85aa741700ecf7d3a1da29e2592f3278c533913
     container_name: sure_web
     volumes:
       - app-storage:/rails/storage
@@ -63,7 +63,7 @@ services:
       - "traefik.http.services.sure.loadbalancer.server.port=3000"
 
   worker:
-    image: ghcr.io/we-promise/sure:0.7.6@sha256:61cd4c1fa9917200f8db4434b45d968235f375c52cdbdc81bf4a4df555a2f090
+    image: ghcr.io/we-promise/sure:0.7.7@sha256:028986bfc868cd3d3ba58a82b85aa741700ecf7d3a1da29e2592f3278c533913
     container_name: sure_worker
     command: bundle exec sidekiq
     volumes:
@@ -81,7 +81,7 @@ services:
     restart: unless-stopped
 
   db:
-    image: postgres:16@sha256:f9a7b9ebf6f56201f949db745e47bc423c0f0f8294bafe991cc10bf74b029657
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     container_name: sure_postgres
     volumes:
       - postgres-data:/var/lib/postgresql/data
@@ -106,7 +106,7 @@ services:
   # writable by postgres. This one-shot hands it over and exits; it's the
   # only part that runs as root.
   db-backup-init:
-    image: prodrigestivill/postgres-backup-local:16@sha256:a0103fbce0c48ccc7693ddbb2a2bfa733048db845354f635efef9e4566de185d
+    image: prodrigestivill/postgres-backup-local:16@sha256:3bf33549cd42c2556b6d3024e52ec2f97ab7e2be4d6f9a656baed100336daea3
     container_name: sure_db-backup-init
     user: root
     entrypoint: ["chown", "postgres:postgres", "/backups"]
@@ -115,7 +115,7 @@ services:
     restart: "no"
 
   db-backup:
-    image: prodrigestivill/postgres-backup-local:16@sha256:a0103fbce0c48ccc7693ddbb2a2bfa733048db845354f635efef9e4566de185d
+    image: prodrigestivill/postgres-backup-local:16@sha256:3bf33549cd42c2556b6d3024e52ec2f97ab7e2be4d6f9a656baed100336daea3
     container_name: sure_db-backup
     user: postgres:postgres
     volumes:
@@ -141,7 +141,7 @@ services:
     restart: unless-stopped
 
   redis:
-    image: redis:8@sha256:1f88291b4c57bdf249f02eb085a8669889b2d2954e91d4de5118a5da6b78dd53
+    image: redis:8@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96
     container_name: sure_redis
     volumes:
       - redis-data:/data
