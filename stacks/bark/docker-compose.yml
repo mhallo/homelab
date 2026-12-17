@@ -15,7 +15,7 @@
 
 services:
   bark:
-    image: finab/bark-server:v2.4.0@sha256:f3fa583422f9e870cec2c619d714946f549fbf7fd2c822da4a4ef43893ed3159
+    image: finab/bark-server:v2.4.1@sha256:e515a25ce024861ecdb9b5058b2f504ddbf529ab508808a5648b93f414746140
     container_name: bark
     restart: unless-stopped
     environment:
