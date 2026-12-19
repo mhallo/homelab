@@ -81,7 +81,7 @@ services:
     restart: unless-stopped
 
   db:
-    image: postgres:16@sha256:a58e0deb74f7f4e9241cabc21dc18b9ba9d1e6d311fe099edbfd52fc8692c811
+    image: postgres:16@sha256:ecbbbb0453093dc78b6b392958709fe7a7c631c1e860f0123ef4938c2c5246ea
     container_name: sure_postgres
     volumes:
       - postgres-data:/var/lib/postgresql/data
@@ -141,7 +141,7 @@ services:
     restart: unless-stopped
 
   redis:
-    image: redis:8@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030
+    image: redis:8@sha256:f0f308ce3b9a22a57e11df9e8d7fdfc48daf4351c3ca3d2c017a2fb0e9df071a
     container_name: sure_redis
     volumes:
       - redis-data:/data
